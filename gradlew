@@ -15,7 +15,7 @@ die () {
     exit 1
 } >&2
 
-DEFAULT_JVM_OPTS='"-Xmx2048m" "-Dfile.encoding=UTF-8"'
+DEFAULT_JVM_OPTS="-Xmx2048m -Dfile.encoding=UTF-8"
 
 PRG="$0"
 while [ -h "$PRG" ] ; do
