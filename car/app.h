@@ -32,9 +32,9 @@ button:focus-visible{outline:2px solid #fff}
 #haz.on,.blink{color:var(--amber);border-color:var(--amber);animation:b .5s steps(1) infinite}
 @keyframes b{50%{opacity:.35}}
 .locked #wheel,.locked .pedal,.locked #rev,.locked #gear{opacity:.3;pointer-events:none}
-#rot{display:none;position:fixed;inset:0;background:var(--bg);place-items:center;z-index:5}
+#rot{display:none;position:fixed;inset:0;background:var(--bg);place-items:center;flex-direction:column;gap:calc(var(--u)*3);z-index:20;text-align:center;padding:calc(var(--u)*4)}
 #rot svg{width:calc(var(--u)*30);height:calc(var(--u)*30);color:var(--on)}
-@media(orientation:portrait){#app{position:fixed;left:100vw;top:0;width:100vh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}}
+@media(orientation:portrait){#app{position:fixed;left:100vw;top:0;width:100vh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}#rot{display:flex}}
 
 svg{stroke-width:1.7}
 body{background:radial-gradient(ellipse at 50% 120%,#1d3358,#0c1220 60%,#070b14)}
@@ -60,7 +60,7 @@ button{background:linear-gradient(160deg,#35466a,#182133 55%,#111827);border-col
   <span class="stat" id="sig" aria-label="Signal"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.500 13a10 10 0 0 1 13 0M9 17a5 5 0 0 1 6 0M12 20.500v0"/></svg><b>--</b></span>
   <span class="stat" aria-label="Battery"><svg viewBox="0 0 24 24"><path d="M2 8h17v8H2zM22 11v2M5 11v2M8.500 11v2M12 11v2"/></svg><b id="bat">--</b></span>
  </div>
- <div class="row"><i class="tail"></i><svg id="car" role="img" aria-label="Car" viewBox="0 0 48 24" style="width:calc(var(--u)*17);height:calc(var(--u)*9);color:var(--on)"><path d="M3 17v-4q0-2 3-2.500L12 9.500l5-5q1-1 3-1h9q2 0 3 1l6 6 5 1q2 .5 2 3V17q0 1-1 1H4q-1 0-1-1z" fill="currentColor" fill-opacity=".25"/><path d="M18 9.500l3-3.500h4v3.500zM28 6h2l4 3.500h-6z"/><circle cx="13" cy="18" r="4" fill="#0c1220"/><circle cx="36" cy="18" r="4" fill="#0c1220"/></svg><i class="tail"></i></div>
+ <div class="row"><i class="tail"></i><svg id="car" role="img" aria-label="Car" viewBox="0 0 56 26" style="width:calc(var(--u)*19);height:calc(var(--u)*9.5);color:var(--on);filter:drop-shadow(0 0 calc(var(--u)*1.2) currentColor)"><path d="M4 17.5v-3.8c0-1.5 1.1-2.4 2.8-2.8l6.2-1.4 5.2-5.2c.9-.9 2-1.3 3.4-1.3h10.8c1.5 0 2.7.5 3.6 1.5l5.8 5.7 6.8 1.3c1.6.3 2.6 1.3 2.6 2.8v3.2c0 1-.7 1.6-1.7 1.6H5.7c-1 0-1.7-.6-1.7-1.6z" fill="currentColor" fill-opacity=".24"/><path d="M19.5 10.2l3.4-4h5.1v4zM30.5 6.2h2.2l4.8 4h-7z"/><circle cx="15" cy="18.5" r="4.6" fill="#0c1220" stroke-width="2"/><circle cx="15" cy="18.5" r="1.6" fill="currentColor"/><circle cx="42" cy="18.5" r="4.6" fill="#0c1220" stroke-width="2"/><circle cx="42" cy="18.5" r="1.6" fill="currentColor"/><path d="M51 12.2h2.2v2.4H51z" fill="#72a7ff" stroke="none"/><path d="M4.8 12.2H7v2.4H4.8z" fill="var(--red)" stroke="none"/></svg><i class="tail"></i></div>
  <div class="row">
   <button id="camb" aria-label="Camera"><svg viewBox="0 0 24 24"><path d="M5 6h8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z" fill="currentColor" fill-opacity=".25" stroke="none"/><path d="M5 6h8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3zM16 10.5l4.2-2.6c.8-.4 1.8.1 1.8 1v6.200c0 .9-1 1.4-1.800 1L16 13.500"/></svg></button>
   <button id="flash" aria-label="Camera light"><svg viewBox="0 0 24 24"><path d="M7 2.5h10a1 1 0 0 1 1 1V6c0 1.5-2.5 2.800-2.500 4.5v9a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-9C8.500 8.800 6 7.500 6 6V3.5a1 1 0 0 1 1-1z" fill="currentColor" fill-opacity=".25" stroke="none"/><path d="M7 2.5h10a1 1 0 0 1 1 1V6c0 1.5-2.5 2.800-2.500 4.5v9a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-9C8.500 8.800 6 7.500 6 6V3.5a1 1 0 0 1 1-1zM6 6h12M12 11.500v3"/></svg></button>
@@ -103,9 +103,12 @@ function hold(id,key,extra){const el=$(id),set=v=>{s[key]=v;el.classList.toggle(
 hold('acc','t');hold('brake','b',v=>app.classList.toggle('braking',!!v));hold('dip','dip');
 hold('horn','horn',v=>{if(onCar)return;try{if(v&&!osc){actx=actx||new AudioContext();osc=actx.createOscillator();osc.type='square';osc.frequency.value=420;const g=actx.createGain();g.gain.value=.08;osc.connect(g).connect(actx.destination);osc.start()}else if(!v&&osc){osc.stop();osc=null}}catch(e){}});
 function tog(id,key){$(id).onclick=()=>{s[key]^=1;$(id).classList.toggle('on',!!s[key])}}
-tog('low','low');tog('haz','haz');tog('rev','rev');tog('flash','cl');$('flash').addEventListener('click',()=>{if(onCar)fetch('http://192.168.4.50/flash?v='+s.cl,{mode:'no-cors'}).catch(()=>{})});
+tog('low','low');tog('haz','haz');tog('rev','rev');$('rev').addEventListener('click',()=>{$('car').style.color=s.rev?'var(--amber)':'var(--on)'});tog('flash','cl');$('flash').addEventListener('click',()=>{if(onCar)fetch('http://192.168.4.50/flash?v='+s.cl,{mode:'no-cors'}).catch(()=>{})});
 $('gear').onclick=e=>{s.g=s.g%3+1;e.currentTarget.textContent=s.g};
-$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else{await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}}catch(e){}};
+async function lockLandscape(){try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch(e){}}
+lockLandscape();
+document.addEventListener('pointerdown',()=>{lockLandscape()},{once:true});
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else{await document.documentElement.requestFullscreen();await lockLandscape()}}catch(e){}};
 const w=$('wheel');let start=null,ang=0;
 const at=e=>{const r=w.parentNode.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
 function turn(a){ang=Math.max(-120,Math.min(120,a));w.style.transform=`rotate(${ang}deg)`;s.s=Math.round(ang/1.2)}
