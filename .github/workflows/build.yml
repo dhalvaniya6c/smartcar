@@ -24,7 +24,9 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Make gradlew executable
-        run: chmod +x gradlew
+        run: |
+          sed -i 's/DEFAULT_JVM_OPTS=.*/DEFAULT_JVM_OPTS="-Xmx2048m -Dfile.encoding=UTF-8"/' gradlew
+          chmod +x gradlew
 
       - name: Build debug APK
         run: ./gradlew assembleDebug
